@@ -10,11 +10,13 @@
     <!-- IncludeMsalBroker: Set to false to exclude Microsoft.Identity.Client.Broker (removes libmsalruntime.so dependency) -->
     <IncludeMsalBroker Condition="'$(IncludeMsalBroker)' == ''">true</IncludeMsalBroker>
     <DefineConstants Condition="'$(IncludeMsalBroker)' == 'true'">$(DefineConstants);INCLUDE_BROKER</DefineConstants>
-    <VersionPrefix>0.2.10</VersionPrefix>
+    <VersionPrefix>0.2.11</VersionPrefix>
     <Authors>Microsoft</Authors>
-    <Owners>Microsoft</Owners>
     <Description>Azure Artifacts authentication library for credential providers.</Description>
     <Copyright>© Microsoft Corporation. All rights reserved.</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/microsoft/artifacts-credprovider</PackageProjectUrl>
+    <PackageTags>Azure Artifacts authentication credential-provider MSAL NuGet</PackageTags>
     <PackageIcon>artifacts-icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/microsoft/artifacts-credprovider</RepositoryUrl>
