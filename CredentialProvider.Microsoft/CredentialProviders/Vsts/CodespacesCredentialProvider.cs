@@ -2,18 +2,17 @@
 //
 // Licensed under the MIT license.
 
-using System;
-using System.Threading;
-using System.Threading.Tasks;
 #if NET6_0_OR_GREATER
+using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using NuGetCredentialProvider.Util;
-#endif
+using System.Threading;
+using System.Threading.Tasks;
 using NuGet.Protocol.Plugins;
 using NuGetCredentialProvider.Logging;
+using NuGetCredentialProvider.Util;
 
 namespace NuGetCredentialProvider.CredentialProviders.Vsts
 {
@@ -36,7 +35,6 @@ namespace NuGetCredentialProvider.CredentialProviders.Vsts
 
         private static string GetHelperPath(Uri uri)
         {
-#if NET6_0_OR_GREATER
             if (OperatingSystem.IsLinux() &&
                 string.Equals(Environment.GetEnvironmentVariable("CODESPACES"), "true", StringComparison.OrdinalIgnoreCase) &&
                 EnvUtil.CodespacesAuthEnabled() &&
@@ -53,24 +51,20 @@ namespace NuGetCredentialProvider.CredentialProviders.Vsts
                     }
                 }
             }
-#endif
             return null;
         }
 
         public override Task<GetAuthenticationCredentialsResponse> HandleRequestAsync(
             GetAuthenticationCredentialsRequest request, CancellationToken cancellationToken)
         {
-#if NET6_0_OR_GREATER
             string path = GetHelperPath(request.Uri);
             if (path != null && !request.IsNonInteractive)
             {
                 return GetCredentialsAsync(path, cancellationToken);
             }
-#endif
             return Task.FromResult(NotFoundGetAuthenticationCredentialsResponse);
         }
 
-#if NET6_0_OR_GREATER
         private async Task<GetAuthenticationCredentialsResponse> GetCredentialsAsync(
             string helperPath, CancellationToken cancellationToken)
         {
@@ -149,6 +143,6 @@ namespace NuGetCredentialProvider.CredentialProviders.Vsts
 
             return NotFoundGetAuthenticationCredentialsResponse;
         }
-#endif
     }
 }
+#endif
