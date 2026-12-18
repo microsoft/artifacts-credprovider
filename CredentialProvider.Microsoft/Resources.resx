@@ -136,6 +136,21 @@
     **********************************************************************
 </value>
   </data>
+  <data name="CodespacesHelperExitCode" xml:space="preserve">
+    <value>The Codespaces authentication helper exited with code {0}.</value>
+  </data>
+  <data name="CodespacesHelperInvalidOutput" xml:space="preserve">
+    <value>The Codespaces authentication helper did not return a token.</value>
+  </data>
+  <data name="CodespacesHelperStopFailed" xml:space="preserve">
+    <value>Could not stop the Codespaces authentication helper.</value>
+  </data>
+  <data name="CodespacesHelperTimedOut" xml:space="preserve">
+    <value>The Codespaces authentication helper timed out.</value>
+  </data>
+  <data name="CodespacesHelperExecutionFailed" xml:space="preserve">
+    <value>Could not run the Codespaces authentication helper.</value>
+  </data>
   <data name="DeviceFlowRequestedResource" xml:space="preserve">
     <value>DeviceFlow: {0}</value>
   </data>
