@@ -90,6 +90,7 @@ namespace NuGetCredentialProvider
             {
                 new VstsBuildTaskServiceEndpointCredentialProvider(multiLogger, vstsBuildTaskTokenProvidersFactory, authUtil),
                 new VstsBuildTaskCredentialProvider(multiLogger),
+                new CodespacesCredentialProvider(multiLogger),
                 new VstsCredentialProvider(multiLogger, authUtil, tokenProvidersFactory, vstsSessionTokenProvider),
             };
 

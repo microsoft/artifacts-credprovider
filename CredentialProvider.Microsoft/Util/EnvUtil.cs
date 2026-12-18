@@ -20,6 +20,7 @@ namespace NuGetCredentialProvider.Util
         public const string LegacyLogPathEnvVar = "NUGET_CREDENTIALPROVIDER_LOG_PATH";
         public const string LogPIIEnvVar = "ARTIFACTS_CREDENTIALPROVIDER_LOG_PII";
         public const string LegacyLogPIIEnvVar = "NUGET_CREDENTIALPROVIDER_LOG_PII";
+        public const string CodespacesAuthEnvVar = "ARTIFACTS_CREDENTIALPROVIDER_CODESPACES_AUTH_ENABLED";
         public const string SessionTokenCacheEnvVar = "ARTIFACTS_CREDENTIALPROVIDER_SESSIONTOKENCACHE_ENABLED";
         public const string LegacySessionTokenCacheEnvVar = "NUGET_CREDENTIALPROVIDER_SESSIONTOKENCACHE_ENABLED";
         public const string WindowsIntegratedAuthenticationEnvVar = "ARTIFACTS_CREDENTIALPROVIDER_WINDOWSINTEGRATEDAUTHENTICATION_ENABLED";
@@ -257,6 +258,19 @@ namespace NuGetCredentialProvider.Util
         public static void SetProgramContextInEnvironment(Context context)
         {
             Environment.SetEnvironmentVariable(ProgramContext, context.ToString());
+        }
+
+        public static bool CodespacesAuthEnabled()
+        {
+            return GetEnabledFromEnvironment(CodespacesAuthEnvVar);
+        }
+
+        internal static bool HasBuildTaskCredentialConfiguration()
+        {
+            return !string.IsNullOrWhiteSpace(GetEnvironmentVariable(EndpointCredentials)) ||
+                !string.IsNullOrWhiteSpace(GetEnvironmentVariable(BuildTaskExternalEndpoints)) ||
+                !string.IsNullOrWhiteSpace(GetEnvironmentVariable(BuildTaskUriPrefixes)) ||
+                !string.IsNullOrWhiteSpace(GetEnvironmentVariable(BuildTaskAccessToken));
         }
 
         private static bool GetEnabledFromEnvironment(string artifactsVar, bool defaultValue = true)
